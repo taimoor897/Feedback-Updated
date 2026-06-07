@@ -1,0 +1,135 @@
+/* ===== PAGE ===== */
+
+.students-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: linear-gradient(135deg, #f5f7ff 0%, #eef2ff 100%);
+  }
+  
+  .students-container {
+    max-width: 1300px;
+    margin: auto;
+  }
+  
+  /* ===== TITLE ===== */
+  
+  .students-container h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: #1e293b;
+    position: relative;
+  }
+  
+  .students-container h2::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 5px;
+    border-radius: 20px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  }
+  
+  /* ===== GRID ===== */
+  
+  .students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  
+  /* ===== CARD ===== */
+  
+  .student-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+  
+    box-shadow:
+      0 10px 25px rgba(0,0,0,0.06),
+      0 2px 8px rgba(0,0,0,0.04);
+  }
+  
+  .student-card::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.08);
+  }
+  
+  .student-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 18px 40px rgba(99, 102, 241, 0.15),
+      0 8px 16px rgba(0,0,0,0.08);
+  }
+  
+  /* ===== STUDENT NAME ===== */
+  
+  .student-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #111827;
+    font-weight: 700;
+  }
+  
+  /* ===== EMAIL ===== */
+  
+  .student-card p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    word-break: break-word;
+  }
+  
+  /* ===== ROLE BADGE ===== */
+  
+  .role {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  
+  /* ===== EMPTY STATE ===== */
+  
+  .students-grid:empty::after {
+    content: "No students found";
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 50px;
+    font-size: 1.1rem;
+    color: #64748b;
+  }
+  
+  /* ===== MOBILE ===== */
+  
+  @media (max-width: 768px) {
+    .students-page {
+      padding: 20px;
+    }
+  
+    .students-container h2 {
+      font-size: 1.9rem;
+    }
+  
+    .student-card {
+      padding: 22px;
+    }
+  }
